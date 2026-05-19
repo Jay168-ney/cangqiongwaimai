@@ -3,18 +3,19 @@ package com.sky.controller.admin;
 import com.sky.constant.JwtClaimsConstant;
 import com.sky.dto.EmployeeDTO;
 import com.sky.dto.EmployeeLoginDTO;
+import com.sky.dto.EmployeePageQueryDTO;
 import com.sky.entity.Employee;
 import com.sky.properties.JwtProperties;
+import com.sky.result.PageResult;
 import com.sky.result.Result;
 import com.sky.service.EmployeeService;
+import com.sky.service.impl.EmployeeServiceImpl;
 import com.sky.utils.JwtUtil;
 import com.sky.vo.EmployeeLoginVO;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.ibatis.annotations.Insert;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -80,6 +81,54 @@ public class EmployeeController {
     public Result save(@RequestBody EmployeeDTO employeeDTO){
         log.info("添加员工，员工信息：{}",employeeDTO);
         employeeService.save(employeeDTO);
+        return Result.success();
+    }
+    /*
+     * 员工信息分页查询
+     * @param page
+     * @param pageSize
+     * @param name
+     * @return
+     */
+    @GetMapping("/page")
+    public Result<PageResult> getpage(EmployeePageQueryDTO employeePageQueryDTO){
+        log.info("员工分页查询，参数为{}",employeePageQueryDTO);
+        PageResult pageResult = employeeService.pageget(employeePageQueryDTO);
+        return Result.success(pageResult);
+    }
+
+
+
+    /*
+    * 启用，仅用员工账号
+    * */
+    @PostMapping("/status/{status}")
+    public Result StartAndStop(@PathVariable Integer status ,Long id){
+        log.info("启用员工账号:{},{}",status,id);
+        employeeService.StartAndStop(status,id);
+        return Result.success();
+    }
+    /*
+    * 查询员工信息
+    * */
+    @GetMapping("/{id}")
+    public Result<Employee> getById(@PathVariable Long id){
+        log.info("查询员工信息:{}",id);
+        Employee employee = employeeService.getById(id);
+        employee.setPassword("*******");
+        return Result.success(employee);
+    }
+
+
+
+
+    /*
+    * 编辑员工信息
+    * */
+    @PutMapping
+    public Result update(@RequestBody EmployeeDTO employeeDTO){
+        log.info("编辑员工信息:{}",employeeDTO);
+        employeeService.update(employeeDTO);
         return Result.success();
     }
 
