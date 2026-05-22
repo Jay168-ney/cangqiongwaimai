@@ -36,6 +36,12 @@ public class DishVO implements Serializable {
     private String categoryName;
     //菜品关联的口味
     private List<DishFlavor> flavors = new ArrayList<>();
+    //创建人ID
+    private Long createUser;
+    //更新人ID
+    private Long updateUser;
+    //创建时间
+    private LocalDateTime createTime;
 
     //private Integer copies;
 }
