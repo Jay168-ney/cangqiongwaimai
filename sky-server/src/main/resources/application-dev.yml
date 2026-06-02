@@ -12,3 +12,25 @@ sky:
     access-key-secret: REDACTED_ALIYUN_SECRET
     endpoint: oss-cn-beijing.aliyuncs.com
     bucket-name: cangqiong-delivery-jay
+
+  redis:
+      host: localhost
+      port: 6379
+      password: null
+      database: 0
+  wechat:
+    appid: REDACTED_WX_APPID
+    secret: REDACTED_WX_SECRET         # 替换为你的小程序app           # 替换为你的小程序秘钥
+    mchid: 1234567890                    # 替换为你的商户号
+    mch-serial-no: xxxxxxxxxxxxxxx       # 替换为商户API证书序列号
+    private-key-file-path: D:/cert/apiclient_key.pem  # 商户私钥文件路径
+    api-v3-key: your_api_v3_key          # APIv3密钥（32位）
+    wechat-pay-cert-file-path: D:/cert/wechatpay_cert.pem  # 平台证书路径
+    notify-url: https://yourdomain.com/pay/notify  # 支付回调地址
+    refund-notify-url: https://yourdomain.com/pay/refund/notify  # 退款回调地址
+
+  shop:
+    address: 北京市昌平区建材城西路金燕龙办公楼1层
+
+  baidu:
+    ak: your_baidu_ak_key

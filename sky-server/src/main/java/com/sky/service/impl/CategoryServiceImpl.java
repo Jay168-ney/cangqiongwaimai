@@ -122,6 +122,19 @@ public class CategoryServiceImpl implements CategoryService {
      * @return
      */
     public List<Category> list(Integer type) {
-        return categoryMapper.list(type);
+        log.info("Service层接收到的type: {}", type);
+        
+        // 小程序端只查询启用状态的分类
+        Category category = Category.builder()
+                .type(type)
+                .status(1) // 只查询启用状态
+                .build();
+        
+        log.info("构建的查询条件Category: type={}, status={}", category.getType(), category.getStatus());
+        
+        List<Category> result = categoryMapper.list(category);
+        
+        log.info("Mapper返回结果数量: {}", result.size());
+        return result;
     }
 }

@@ -43,10 +43,14 @@
 
     <select id="list" resultType="Category">
         select * from category
-        where status = 1
-        <if test="type != null">
-            and type = #{type}
-        </if>
+        <where>
+            <if test="type != null">
+                and type = #{type}
+            </if>
+            <if test="status != null">
+                and status = #{status}
+            </if>
+        </where>
         order by sort asc,create_time desc
     </select>
 </mapper>

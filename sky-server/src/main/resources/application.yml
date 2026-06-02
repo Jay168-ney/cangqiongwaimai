@@ -37,8 +37,27 @@ sky:
     admin-ttl: 43200000
     # 设置前端传递过来的令牌名称
     admin-token-name: token
+    user-secret-key: itheima
+    user-ttl: 43200000
+    user-token-name: authentication
+  wechat:
+    appid: ${sky.wechat.appid}
+    secret: ${sky.wechat.secret}
+    mchid: ${sky.wechat.mchid}
+    mchSerialNo: ${sky.wechat.mch-serial-no}
+    privateKeyFilePath: ${sky.wechat.private-key-file-path}
+    apiV3Key: ${sky.wechat.api-v3-key}
+    weChatPayCertFilePath: ${sky.wechat.wechat-pay-cert-file-path}
+    notifyUrl: ${sky.wechat.notify-url}
+    refundNotifyUrl: ${sky.wechat.refund-notify-url}
   alioss:
     access-key-id: ${sky.alioss.access-key-id}
     access-key-secret: ${sky.alioss.access-key-secret}
     bucket-name:   ${sky.alioss.bucket-name}
     endpoint: ${sky.alioss.endpoint}
+  redis :
+      host: ${sky.redis.host}
+      port: ${sky.redis.port}
+      password: ${sky.redis.password}
+      database: ${sky.redis.database}
+
