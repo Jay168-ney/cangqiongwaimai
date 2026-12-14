@@ -8,8 +8,9 @@ sky:
     password: 123456
 
   alioss:
-    access-key-id:  REDACTED_ALIYUN_AK
-    access-key-secret: REDACTED_ALIYUN_SECRET
+    # 密钥勿写明文：从环境变量注入（或另建不提交的 application-dev-local.yml 覆盖）
+    access-key-id: ${ALIYUN_AK_ID:}
+    access-key-secret: ${ALIYUN_AK_SECRET:}
     endpoint: oss-cn-beijing.aliyuncs.com
     bucket-name: cangqiong-delivery-jay
 
@@ -19,8 +20,8 @@ sky:
       password: null
       database: 0
   wechat:
-    appid: REDACTED_WX_APPID
-    secret: REDACTED_WX_SECRET         # 替换为你的小程序app           # 替换为你的小程序秘钥
+    appid: ${WX_APPID:}                  # 小程序 AppID，勿写明文
+    secret: ${WX_SECRET:}                # 小程序密钥，勿写明文
     mchid: 1234567890                    # 替换为你的商户号
     mch-serial-no: xxxxxxxxxxxxxxx       # 替换为商户API证书序列号
     private-key-file-path: D:/cert/apiclient_key.pem  # 商户私钥文件路径
